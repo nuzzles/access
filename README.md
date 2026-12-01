@@ -130,7 +130,9 @@ Channels listed in [`src/config/channels.ts`](src/config/channels.ts) are manage
 
 ## GitHub sign-in for Google Workspace
 
-Cloudflare Access acts as the SAML identity provider for Google Workspace. The `workspace-sso` GitHub team's direct membership and the numeric GitHub ID → Workspace email mapping both come from `users.ts`. To enable someone, confirm their `githubUserId` and add `ROLE_IDS.WORKSPACE_SSO` in a reviewed PR. They also need a current Google provisioning role. CI verifies each enabled ID against the configured GitHub login.
+Cloudflare Access acts as the SAML identity provider for Google Workspace. The `workspace-sso` GitHub team's direct membership and the numeric GitHub ID → Workspace email mapping both come from `users.ts`. To enable someone, confirm their `githubUserId` and add `ROLE_IDS.WORKSPACE_SSO` in a reviewed PR. They also need a current Google provisioning role. CI verifies every recorded GitHub ID against its configured login.
+
+If a person has multiple GitHub accounts, keep a separate roster entry and numeric ID for each login. Put the Workspace email prefix and the SSO role on the one entry the person uses to sign in. The other entries retain their own GitHub roles. For example, `dend` signs in to `den@modelcontextprotocol.io`; `localden` has its own GitHub ID and team memberships. To switch sign-in accounts, move the Workspace identity and SSO role together in one reviewed change and check the Google group memberships in the preview.
 
 Use a modern Google Workspace SAML profile and keep legacy SSO disabled. Configure the profile with the Cloudflare Access SSO URL, entity ID and signing certificate. Set `cloudflare:googleSamlEntityId` and `cloudflare:googleSamlAcsUrl` together using the values from that profile. With both values unset, the app uses placeholders under the reserved `.invalid` domain. The Access edit token can change which Workspace identity Cloudflare signs.
 
